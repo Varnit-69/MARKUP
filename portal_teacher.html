@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Markup Teacher Portal</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <meta name="theme-color" content="#10b981">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+</head>
+<body class="teacher-portal-body">
+  <div class="splash-screen">
+    <div class="loader"></div>
+    <h2>Loading Teacher Dashboard...</h2>
+  </div>
+
+  <div class="portal-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-chalkboard-teacher"></i>
+        <span>MARKUP</span>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#" class="active" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-th-large"></i> Dashboard</a></li>
+          <li><a href="#" onclick="toggleContentArea('gradingArea')" id="openGradingBtn"><i class="fas fa-edit"></i> Grading Interface</a></li>
+          <li><a href="#" onclick="toggleContentArea('assignmentsMgrArea')" id="openAssignmentsMgrBtn"><i class="fas fa-upload"></i> Manage Assignments</a></li>
+          <li><a href="#" onclick="toggleContentArea('classListArea')" id="openClassListBtn"><i class="fas fa-users"></i> My Classes</a></li>
+          <li><a href="#" onclick="toggleContentArea('timeTableArea')" id="openTimeTableBtn"><i class="fas fa-clock"></i> Time Table</a></li>
+          <li><a href="#" onclick="toggleContentArea('messagesArea')" id="openMessagesBtn"><i class="fas fa-comments"></i> Messages</a></li>
+          <li><a href="#" id="openProfileEdit"><i class="fas fa-user-circle"></i> Profile</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="choose-login.html" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        <div class="dark-mode-toggle"><i class="fas fa-moon"></i> Dark Mode</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="main-header">
+        <div class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+        <h2>Teacher Dashboard</h2>
+        <div class="user-info">
+          <i class="fas fa-bell notification-icon"></i>
+          <img src="teach.png" alt="Profile" class="profile-thumb" id="profileImg">
+        </div>
+      </header>
+
+      <div class="container" id="mainContainer">
+        <div id="cardsGrid" class="cards-grid">
+          
+          <div class="card profile-card" id="profileCard">
+            <div class="profile-header">
+              <img src="teach.png" alt="Profile" id="profileImgLarge">
+              <div>
+                <h3 id="profileName">Loading Name...</h3>
+                <p class="muted"><i class="fas fa-id-card"></i> Teacher No: <span id="profileID">T987654</span></p>
+                <p class="muted"><i class="fas fa-book"></i> Subject: <span id="profileSubject">Loading...</span></p>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="toggleContentArea('gradingArea')"><i class="fas fa-chart-bar"></i> Start Grading</button>
+            <button class="btn btn-secondary" id="editProfileBtn"><i class="fas fa-user-edit"></i> Edit Profile</button>
+          </div>
+
+          <div class="card chart-card">
+            <h3><i class="fas fa-briefcase"></i> Teaching Load</h3>
+            <p><strong>Classes:</strong> CSIT 2, CSE 1, IT1</p>
+            <p><strong>Total Students:</strong> 150</p>
+            <p><strong>Upcoming Class:</strong> CSIT 2 - DSTL (10:00 AM)</p>
+            <button class="btn btn-info btn-sm mt-2" onclick="toggleContentArea('classListArea')"><i class="fas fa-calendar-alt"></i> View Schedule</button>
+          </div>
+
+          <div class="card recent-grades-card">
+            <h3><i class="fas fa-hourglass-half"></i> Submissions to Grade</h3>
+            <ul class="recent-grades-list compact-list">
+                <li>Math 4 - Quiz 3: <span class="text-danger">5 Pending</span></li>
+                <li>COA - Lab Report: <span class="text-warning">12 Pending</span></li>
+                <li>Python - Final Project: <span class="text-success">All Graded</span></li>
+            </ul>
+            <button class="btn btn-primary btn-block mt-3" onclick="toggleContentArea('gradingArea')"><i class="fas fa-edit"></i> Start Grading</button>
+          </div>
+
+          <div class="card attendance-card">
+            <h3>CSIT 2 Performance</h3>
+            <canvas id="classPerformanceChart"></canvas>
+            <p class="muted mt-3">Average Grade: <span class="text-success">85%</span></p>
+            <p class="muted">Average Attendance: <span class="text-info">91%</span></p>
+          </div>
+          
+          <div class="card feature-card">
+              <h3><i class="fas fa-bullhorn"></i> New Announcement</h3>
+              <textarea placeholder="Type announcement here..." rows="3" class="form-control"></textarea>
+              <select class="form-control mt-2">
+                  <option>Select Class</option>
+                  <option>CSIT 2</option>
+                  <option>All My Classes</option>
+              </select>
+              <button class="btn btn-primary btn-block mt-3"><i class="fas fa-paper-plane"></i> Publish</button>
+          </div>
+
+          <div class="card notice-card">
+            <h3><i class="fas fa-tasks"></i> Pending Actions</h3>
+            <div id="noticeList" class="notice-list">
+              <div class="notice-item notice-danger">
+                  <i class="fas fa-exclamation-triangle"></i>
+                  <p>Grade COA Lab Reports (Deadline Today).</p>
+              </div>
+              <div class="notice-item notice-warning">
+                  <i class="fas fa-file-invoice"></i>
+                  <p>Submit Final Attendance for CSE 1.</p>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="gradingArea" class="content-area" style="display:none;">
+            <div class="content-header">
+                <h3><i class="fas fa-edit"></i> Grading and Feedback Interface</h3>
+                <button class="btn btn-secondary" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-times"></i> Back to Dashboard</button>
+            </div>
+            <div class="card feature-card full-width">
+                <select class="form-control" style="max-width: 300px; margin-bottom: 20px;">
+                    <option>Select Assignment/Assessment</option>
+                    <option>Math 4 - Quiz 3</option>
+                    <option>COA - Lab Report</option>
+                </select>
+                <div class="grading-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Student ID</th>
+                                <th>Submission</th>
+                                <th>Score (Max 100)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gradingTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="classListArea" class="content-area" style="display:none;">
+            <div class="content-header">
+                <h3><i class="fas fa-users"></i> My Classes & Students</h3>
+                <button class="btn btn-secondary" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-times"></i> Back to Dashboard</button>
+            </div>
+            <div class="card feature-card full-width">
+                <select class="form-control" style="max-width: 300px; margin-bottom: 20px;">
+                    <option>Select Class</option>
+                    <option>CSIT 2</option>
+                    <option>CSE 1</option>
+                </select>
+                <p class="muted">Displaying 50 students in CSIT 2.</p>
+                <div class="grading-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll No</th>
+                                <th>Email</th>
+                                <th>Last Login</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classListTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div id="assignmentsMgrArea" class="content-area" style="display:none;">
+            <div class="content-header">
+                <h3><i class="fas fa-upload"></i> Create & Manage Assignments</h3>
+                <button class="btn btn-secondary" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-times"></i> Back to Dashboard</button>
+            </div>
+            <div class="card feature-card full-width">
+                <form>
+                    <div class="form-group">
+                        <label>Assignment Title</label>
+                        <input type="text" placeholder="e.g., Final Project Proposal">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Class</label>
+                        <select>
+                            <option>CSIT 2</option>
+                            <option>CSE 1</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date">
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3">Create Assignment</button>
+                </form>
+                <h4 class="mt-4">Existing Assignments</h4>
+                <p class="muted">List of active assignments with options to edit or close submissions.</p>
+            </div>
+        </div>
+
+        <div id="timeTableArea" class="content-area" style="display:none;">
+            <div class="content-header">
+                <h3><i class="fas fa-clock"></i> My Time Table</h3>
+                <button class="btn btn-secondary" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-times"></i> Back to Dashboard</button>
+            </div>
+            <div class="card feature-card full-width time-table-wrapper">
+                <img src="teaT.jpeg" alt="Teacher Time Table Image" class="time-table-img">
+            </div>
+        </div>
+
+        <div id="messagesArea" class="content-area" style="display:none;">
+            <div class="content-header">
+                <h3><i class="fas fa-comments"></i> Internal Messaging</h3>
+                <button class="btn btn-secondary" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-times"></i> Back to Dashboard</button>
+            </div>
+            <div class="card feature-card full-width messaging-layout">
+                <div class="message-sidebar">
+                    <h4>Conversations</h4>
+                    <ul class="conversation-list">
+                        <li><span class="active">Prof. Sharma (Math 4)</span></li>
+                        <li><span>Dr. Gupta (COA)</span></li>
+                        <li><span>Class Group Chat</span></li>
+                    </ul>
+                </div>
+                <div class="message-window">
+                    <div class="message-header">Prof. Sharma</div>
+                    <div class="message-body">
+                        <div class="message received">"Hello, VVV. I have reviewed your draft."</div>
+                        <div class="message sent">"Thank you, Prof. Sharma. I had a question about..."</div>
+                    </div>
+                    <div class="message-input">
+                        <input type="text" placeholder="Type your message...">
+                        <button class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  
+  <div class="toast-container"></div>
+  
+  <div id="profileEditModal" class="modal profile-modal">
+    <div class="modal-content">
+      <h2>Edit Profile</h2>
+      <form id="profileEditForm">
+        <div class="form-group">
+          <label for="editName">Full Name</label>
+          <input type="text" id="editName" required>
+        </div>
+        <div class="form-group">
+          <label for="editEmail">Email</label>
+          <input type="email" id="editEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="editPhone">Phone</label>
+          <input type="tel" id="editPhone">
+        </div>
+        <div class="form-group">
+          <label for="editPhoto">Profile Photo</label>
+          <input type="file" id="editPhoto" accept="image/*">
+        </div>
+        <div class="form-buttons">
+          <button type="submit" class="save-btn btn btn-primary">Save Changes</button>
+          <button type="button" class="close-btn btn btn-secondary" onclick="document.getElementById('profileEditModal').style.display='none'">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <script src="teacher_script.js"></script>
+  <script>
+    // Helper function to toggle content areas
+    function toggleContentArea(areaId) {
+        const areas = ['cardsGrid', 'gradingArea', 'assignmentsMgrArea', 'classListArea', 'messagesArea', 'timeTableArea'];
+        areas.forEach(id => {
+            const area = document.getElementById(id);
+            if (area) {
+                area.style.display = (id === areaId) ? (id === 'cardsGrid' ? 'grid' : 'block') : 'none';
+            }
+        });
+        
+        // Populate class list and grading tables when active
+        if (areaId === 'classListArea') {
+            window.populateClassListTable();
+        }
+        if (areaId === 'gradingArea') {
+            window.populateGradingTable();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Teacher specific initialization (Splash Screen)
+        // This is kept here to run immediately, but data fetching is in teacher_script.js
+        gsap.to(document.querySelector(".splash-screen"), {
+            opacity: 0,
+            duration: 0.5,
+            delay: 0.5,
+            onComplete: () => {
+                document.querySelector(".splash-screen").style.display = "none";
+                gsap.from(".main-header, .sidebar, .container", {opacity: 0, y: 10, duration: 0.5, stagger: 0.1});
+            }
+        });
+
+        // Sidebar and Dark Mode logic (duplicated for teacher portal)
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sidebar.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        const darkModeToggle = document.querySelector('.dark-mode-toggle');
+        darkModeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = darkModeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        });
+        
+        // Class Performance Chart (Placeholder)
+        const ctx = document.getElementById('classPerformanceChart')?.getContext('2d');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['CSIT 2', 'CSE 1', 'IT1'],
+                    datasets: [{
+                        label: 'Avg. Class Grade (%)',
+                        data: [85, 78, 92], 
+                        backgroundColor: ['#10b981', '#f59e0b', '#6366f1'],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true, max: 100 } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+        
+        // Modal Event Listener
+        document.getElementById('openProfileEdit')?.addEventListener('click', () => {
+             document.getElementById('profileEditModal').style.display = 'flex';
+        });
+        document.getElementById('editProfileBtn')?.addEventListener('click', () => {
+             document.getElementById('profileEditModal').style.display = 'flex';
+        });
+        
+    });
+  </script>
+</body>
+</html>

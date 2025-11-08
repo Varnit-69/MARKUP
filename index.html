@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="0;url=welcome.html">
+    <title>Redirecting to Welcome Page</title>
+    <script>
+        // Immediate redirect
+        window.location.href = 'welcome.html';
+    </script>
+</head>
+<body>
+    <p>Redirecting to Welcome Page...</p>
+</body>
+</html>  
+    </script>  <!-- FontAwesome -->
+
+</body>  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</html>  
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Theme Color for Mobile -->
+  <meta name="theme-color" content="#6366f1">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- GSAP for advanced animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+  <!-- Loading Screen -->
+  <div class="splash-screen">
+    <div class="loader">
+      <svg viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="32" class="loader__circle"/>
+      </svg>
+      <div class="loader__text">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Notification Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <i class="fas fa-graduation-cap"></i>
+    </div>
+    <ul class="sidebar-menu">
+      <li class="active" data-page="dashboard">
+        <i class="fas fa-home"></i>
+        <span>Dashboard</span>
+      </li>
+      <li data-page="subjects">
+        <i class="fas fa-book"></i>
+        <span>Subjects</span>
+      </li>
+      <li data-page="grades">
+        <i class="fas fa-chart-line"></i>
+        <span>Grades</span>
+      </li>
+      <li data-page="attendance">
+        <i class="fas fa-calendar-check"></i>
+        <span>Attendance</span>
+      </li>
+      <li data-page="notices">
+        <i class="fas fa-bullhorn"></i>
+        <span>Notices</span>
+      </li>
+      <li data-page="profile">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </li>
+    </ul>
+  </nav>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand" aria-label="Portal Name">
+      <i class="fas fa-graduation-cap"></i>
+      <span>MARKUP</span>
+    </div>
+    <div class="topbar-buttons">
+      <button id="notifications" class="icon-btn" aria-label="Notifications">
+        <i class="fas fa-bell"></i>
+        <span class="notification-badge">2</span>
+      </button>
+      <button id="darkToggle" class="icon-btn" aria-label="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button id="openLogout" class="icon-btn" aria-label="Logout">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    
+    <!-- Profile Section -->
+    <section class="profile" id="profileCard" style="display:none">
+      <div class="profile-photo">
+        <img id="profilePhoto" src="" alt="Profile Photo">
+      </div>
+      <div class="profile-meta">
+        <h1 id="profileName">Name</h1>
+        <p id="profileRole">Role</p>
+      </div>
+      <div class="profile-details">
+        <div id="rightPill" class="pill"></div>
+      </div>
+    </section>
+
+    <!-- Cards Grid (Subject Cards / Dashboard) -->
+    <section class="cards-grid" id="cardsGrid" style="display:none"></section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-section">
+      <div class="dashboard-grid">
+        <div class="dashboard-card progress-card">
+          <h3>Overall Progress</h3>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 75%">
+              <span>75%</span>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-card attendance-card">
+          <h3>Attendance</h3>
+          <canvas id="attendanceChart" width="363" height="363" style="display: block; box-sizing: border-box; height: 290.7px; width: 290.7px;"></canvas>
+        </div>
+        <div class="dashboard-card grades-card">
+          <h3>Recent Grades</h3>
+          <canvas id="gradesChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notice Board Section -->
+    <section id="noticeBoard" class="notice-section">
+      <h3>Important Notices</h3>
+      <p>Examination Schedule/Update</p>
+      <p>Course Registration</p>
+      <p>Class Cancellations/Timetable Changes</p>
+      <p>Holidays/Campus Closures</p>
+      <p>Club/Activity Notices</p>
+      <div class="notice-container">
+        <div class="notice-scroll">
+          <!-- Notices will be added here dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Teacher Analytics Section -->
+    <section id="teacherAnalytics" class="analytics-section" style="display:none">
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <h3>Class Performance</h3>
+          <canvas id="performanceChart"></canvas>
+        </div>
+        <div class="analytics-card">
+          <h3>Attendance Overview</h3>
+          <canvas id="attendanceOverview"></canvas>
+        </div>
+        <div class="analytics-card">
+          <h3>Grade Distribution</h3>
+          <canvas id="gradeDistribution"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marks Section -->
+    <section id="marksArea" style="display:none">
+      <div class="marks-section">
+        <h3 class="marks-heading">Marks</h3>
+        <div class="marks-grid" id="marksGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Login Modal -->
+  <div id="studentLogin" class="login-modal">
+    <div class="login-box">
+      <h2>🔐 Student Login</h2>
+      <input id="studentIdInput" placeholder="Enter 7-digit ID" maxlength="7" aria-label="Student ID">
+      <input id="studentPassInput" type="password" placeholder="Password" aria-label="Password">
+      <button id="studentLoginBtn">Login</button>
+      <p>Password = <b>123</b></p>
+      <p id="goTeacher" class="switch-login">Login as Teacher →</p>
+    </div>
+  </div>
+
+  <!-- Teacher Login Modal -->
+  <div id="teacherLogin" class="login-modal">
+    <div class="login-box">
+      <h2>🔑 Teacher Login</h2>
+      <input id="teacherIdInput" placeholder="Enter 7-digit ID" maxlength="7" aria-label="Teacher ID">
+      <input id="teacherPassInput" type="password" placeholder="Password" aria-label="Password">
+      <button id="teacherLoginBtn">Login</button>
+      <p>Password = <b>123</b></p>
+      <p id="goStudent" class="switch-login">← Login as Student</p>
+    </div>
+  </div>
+
+  <!-- Marks Modal -->
+  <div id="marksModal" class="modal" role="dialog" aria-labelledby="modalSubject">
+    <div class="modal-content">
+      <h2 id="modalSubject"></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Internal</th>
+            <th>Midterm</th>
+            <th>Final</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="mInternal"></td>
+            <td id="mMid"></td>
+            <td id="mFinal"></td>
+            <td id="mTotal"></td>
+          </tr>
+        </tbody>
+      </table>
+      <button id="closeModal" class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Attendance Modal -->
+  <div id="attendanceModal" class="modal" role="dialog" aria-labelledby="attendanceSubject">
+    <div class="modal-content" style="max-width:1020px">
+      <h2 id="attendanceSubject"></h2>
+      <canvas id="attendancePie" width="220" height="220" style="margin:0 auto;display:block"></canvas>
+      <div id="attendanceTable"></div>
+      <button id="closeAttendance" class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Profile Edit Modal -->
+  <div id="profileEditModal" class="modal profile-modal">
+    <div class="modal-content">
+      <h2>Edit Profile</h2>
+      <form id="profileEditForm">
+        <div class="form-group">
+          <label for="editName">Full Name</label>
+          <input type="text" id="editName" required>
+        </div>
+        <div class="form-group">
+          <label for="editEmail">Email</label>
+          <input type="email" id="editEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="editPhone">Phone</label>
+          <input type="tel" id="editPhone">
+        </div>
+        <div class="form-group">
+          <label for="editPhoto">Profile Photo</label>
+          <input type="file" id="editPhoto" accept="image/*">
+        </div>
+        <div class="form-buttons">
+          <button type="submit" class="save-btn">Save Changes</button>
+          <button type="button" class="cancel-btn" id="closeProfileEdit">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS Files -->
+  <script src="script.js"></script>
+</body>
+</html>

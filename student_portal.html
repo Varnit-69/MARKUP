@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Markup Student Portal</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <meta name="theme-color" content="#4A90E2">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+</head>
+<body class="student-portal-body">
+  <div class="splash-screen">
+    <div class="loader"></div>
+    <h2>Loading Student Dashboard...</h2>
+  </div>
+
+  <div class="portal-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-graduation-cap"></i>
+        <span>MARKUP</span>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#" class="active" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-th-large"></i> Dashboard</a></li>
+          <li><a href="#" onclick="toggleContentArea('marksArea')"><i class="fas fa-chart-line"></i> Marks & Grades</a></li>
+          <li><a href="#" onclick="toggleContentArea('assignmentsArea')"><i class="fas fa-file-alt"></i> Assignments</a></li>
+          <li><a href="#" onclick="toggleContentArea('calendarArea')"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+          <li><a href="#" onclick="toggleContentArea('messagesArea')"><i class="fas fa-comments"></i> Messages</a></li>
+          <li><a href="#" id="openProfileEdit"><i class="fas fa-user-circle"></i> Profile</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="choose-login.html" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        <div class="dark-mode-toggle"><i class="fas fa-moon"></i> Dark Mode</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="main-header">
+        <div class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+        <h2>Student Dashboard</h2>
+        <div class="user-info">
+          <i class="fas fa-bell notification-icon"></i>
+          <img src="stu_pro.jpg" alt="Profile" class="profile-thumb" id="profileImg">
+        </div>
+      </header>
+
+      <div class="container" id="mainContainer">
+        <div id="cardsGrid" class="cards-grid">
+          
+          <div class="card profile-card" id="profileCard">
+            <div class="profile-header">
+              <img src="stu_pro.jpg" alt="Profile" id="profileImgLarge">
+              <div>
+                <h3 id="profileName">Loading Name...</h3>
+                <p class="muted"><i class="fas fa-id-card"></i> <span id="profileID">S00XXXXX</span></p>
+                <p class="muted"><i class="fas fa-graduation-cap"></i> Class: <span id="profileClass">Loading...</span></p>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="toggleContentArea('marksArea')"><i class="fas fa-eye"></i> View Marks</button>
+            <button class="btn btn-secondary" id="editProfileBtn"><i class="fas fa-user-edit"></i> Edit Profile</button>
+          </div>
+
+          <div class="card chart-card">
+            <h3>Academic Performance</h3>
+            <canvas id="performanceChart"></canvas>
+            <p class="muted mt-3">Overall GPA: 3.8/4.0</p>
+          </div>
+
+          <div class="card recent-grades-card">
+            <h3>Recent Grades</h3>
+            <div class="recent-grades">
+              <ul class="recent-grades-list" id="recentGradesList">
+                </ul>
+            </div>
+            <a href="#" onclick="toggleContentArea('marksArea')" class="btn-link">View All Grades <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="card attendance-card">
+            <h3>Overall Attendance</h3>
+            <div class="chart-wrapper">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+            <div class="attendance-summary">
+              <p>Total Present: <span class="text-success">92 Days</span></p>
+              <p>Last 7 Days: <span class="text-warning">1 Absence</span></p>
+            </div>
+          </div>
+          
+          <div class="card feature-card assignments-summary-card">
+              <h3><i class="fas fa-calendar-check"></i> Upcoming Deadlines</h3>
+              <ul id="upcomingAssignmentsList" class="compact-list">
+                  <li>Math 4 Assignment: <span class="text-danger">Due Oct 25</span></li>
+                  <li>COA Lab Report: <span class="text-warning">Due Oct 28</span></li>
+                  <li>DSTL Project Proposal: <span class="text-info">Due Nov 5</span></li>
+              </ul>
+              <button class="btn btn-primary btn-block mt-3" onclick="toggleContentArea('assignmentsArea')"><i class="fas fa-upload"></i> Submit Work</button>
+          </div>
+
+          <div class="card notice-card">
+            <h3><i class="fas fa-bullhorn"></i> Notice Board</h3>
+            <div id="noticeList" class="notice-list">
+              </div>
+          </div>
+          
+        </div>
+        
+        <div id="marksArea" class="content-area" style="display:none;">
+            <div class="content-header">
+                <h3>Detailed Marks & Grades</h3>
+                <button class="btn btn-secondary" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-times"></i> Back to Dashboard</button>
+            </div>
+            <p class="muted">Here you can find a detailed breakdown of your scores for all subjects and assessments.</p>
+            <div id="marksGrid" class="cards-grid marks-detail-grid">
+                </div>
+            <div class="card feature-card mt-4">
+                <h4><i class="fas fa-calculator"></i> Grade Projection Tool</h4>
+                <p class="muted">See how your upcoming assignment scores could impact your final grade.</p>
+                <button class="btn btn-info"><i class="fas fa-cogs"></i> Run Projection</button>
+            </div>
+        </div>
+
+        <div id="assignmentsArea" class="content-area" style="display:none;">
+            <div class="content-header">
+                <h3><i class="fas fa-file-alt"></i> Assignments & Submissions</h3>
+                <button class="btn btn-secondary" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-times"></i> Back to Dashboard</button>
+            </div>
+            <div class="assignments-grid">
+                <div class="card assignment-card">
+                    <h4>Math 4 - Differential Equations</h4>
+                    <p class="muted">Submission Type: Document Upload</p>
+                    <p>Due Date: <span class="text-danger">October 25, 2025</span></p>
+                    <div class="status status-pending">Pending</div>
+                    <button class="btn btn-primary btn-sm"><i class="fas fa-upload"></i> Upload File</button>
+                </div>
+                <div class="card assignment-card">
+                    <h4>Python - Final Project</h4>
+                    <p class="muted">Submission Type: Code Repository Link</p>
+                    <p>Due Date: <span class="text-success">November 30, 2025</span></p>
+                    <div class="status status-graded">Graded (95%)</div>
+                    <button class="btn btn-secondary btn-sm"><i class="fas fa-search"></i> View Feedback</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="calendarArea" class="content-area" style="display:none;">
+            <div class="content-header">
+                <h3><i class="fas fa-calendar-alt"></i> Academic Calendar</h3>
+                <button class="btn btn-secondary" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-times"></i> Back to Dashboard</button>
+            </div>
+            <div class="card feature-card full-width">
+                <div id="fullCalendarPlaceholder" style="min-height: 500px; text-align: center; padding: 50px;">
+                    <img src="cal.png" alt="Academic Calendar Image" style="max-width: 100%; height: auto; border-radius: 8px;">
+                </div>
+            </div>
+        </div>
+
+        <div id="messagesArea" class="content-area" style="display:none;">
+            <div class="content-header">
+                <h3><i class="fas fa-comments"></i> Internal Messaging</h3>
+                <button class="btn btn-secondary" onclick="toggleContentArea('cardsGrid')"><i class="fas fa-times"></i> Back to Dashboard</button>
+            </div>
+            <div class="card feature-card full-width messaging-layout">
+                <div class="message-sidebar">
+                    <h4>Conversations</h4>
+                    <ul class="conversation-list">
+                        <li><span class="active">Prof. Sharma (Math 4)</span></li>
+                        <li><span>Dr. Gupta (COA)</span></li>
+                        <li><span>Class Group Chat</span></li>
+                    </ul>
+                </div>
+                <div class="message-window">
+                    <div class="message-header">Prof. Sharma</div>
+                    <div class="message-body">
+                        <div class="message received">"Hello, VVV. I have reviewed your draft."</div>
+                        <div class="message sent">"Thank you, Prof. Sharma. I had a question about..."</div>
+                    </div>
+                    <div class="message-input">
+                        <input type="text" placeholder="Type your message...">
+                        <button class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  
+  <div class="toast-container"></div>
+
+  <div id="profileEditModal" class="modal profile-modal">
+    <div class="modal-content">
+      <h2>Edit Profile</h2>
+      <form id="profileEditForm">
+        <div class="form-group">
+          <label for="editName">Full Name</label>
+          <input type="text" id="editName" required>
+        </div>
+        <div class="form-group">
+          <label for="editEmail">Email</label>
+          <input type="email" id="editEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="editPhone">Phone</label>
+          <input type="tel" id="editPhone">
+        </div>
+        <div class="form-group">
+          <label for="editPhoto">Profile Photo</label>
+          <input type="file" id="editPhoto" accept="image/*">
+        </div>
+        <div class="form-buttons">
+          <button type="submit" class="save-btn btn btn-primary">Save Changes</button>
+          <button type="button" class="close-btn btn btn-secondary" onclick="document.getElementById('profileEditModal').style.display='none'">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Helper function to toggle content areas
+    function toggleContentArea(areaId) {
+        // Run script.js function for marks area population
+        if (areaId === 'marksArea') {
+            showMarksArea();
+        }
+
+        const areas = ['cardsGrid', 'marksArea', 'assignmentsArea', 'calendarArea', 'messagesArea'];
+        areas.forEach(id => {
+            const area = document.getElementById(id);
+            if (area) {
+                area.style.display = (id === areaId) ? (id === 'cardsGrid' ? 'grid' : 'block') : 'none';
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Sidebar Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sidebar.classList.toggle('active');
+        });
+        document.addEventListener('click', (e) => {
+            if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Dark Mode Toggle Logic
+        const darkModeToggle = document.querySelector('.dark-mode-toggle');
+        darkModeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = darkModeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        });
+        
+        // Modal Event Listener
+        document.getElementById('openProfileEdit')?.addEventListener('click', () => {
+             document.getElementById('profileEditModal').style.display = 'flex';
+        });
+        document.getElementById('editProfileBtn')?.addEventListener('click', () => {
+             document.getElementById('profileEditModal').style.display = 'flex';
+        });
+    });
+  </script>
+</body>
+</html>

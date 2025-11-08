@@ -1,0 +1,668 @@
+/* ===========================================================
+   GLOBAL THEME VARIABLES (Consolidated from style.css & modern-styles.css)
+   =========================================================== */
+:root {
+  /* Colors - Primary (Student Blue), Accent (Teacher Green) */
+  --primary: #4A90E2; /* Blue for student focus */
+  --accent: #10b981; /* Green for teacher/success focus */
+  --gradient-1: #6366f1;
+  --gradient-2: #22d3ee;
+  --pink: #ec4899;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --bg-start: #f8fafc;
+  --bg-end: #e4ebf1;
+  --card-bg: #ffffff;
+  --muted: #64748b;
+  --danger: #ef4444;
+  --text: #0f172a;
+  
+  /* Layout */
+  --radius: 10px; /* Increased radius */
+  --radius-md: 14px; /* Increased radius */
+  --radius-lg: 18px; /* Increased radius */
+  --sidebar-width: 280px; /* Increased sidebar width for space */
+  
+  /* Shadows */
+  --shadow-sm: 0 4px 12px rgba(99, 102, 241, 0.08); /* Increased shadow */
+  --shadow: 0 12px 35px rgba(99, 102, 241, 0.1); /* Increased shadow */
+  --shadow-lg: 0 25px 50px rgba(99, 102, 241, 0.15); /* Increased shadow */
+  
+  /* Glass Effects */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.4);
+}
+
+/* ===========================================================
+   DARK THEME VARIABLES
+   =========================================================== */
+body.dark-theme {
+  --primary: #818cf8; /* Lighter primary for dark mode */
+  --accent: #34d399; /* Lighter accent for dark mode */
+  --bg-start: #1e293b;
+  --bg-end: #0f172a;
+  --card-bg: #334155;
+  --muted: #94a3b8;
+  --danger: #f87171;
+  --text: #f1f5f9;
+  --glass-bg: rgba(49, 68, 97, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* ===========================================================
+   GLOBAL STYLES (Merged and Cleaned)
+   =========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-end);
+  color: var(--text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+h1, h2, h3, h4 {
+  color: var(--text);
+  font-weight: 700;
+}
+
+button, .btn {
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.1s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 0.85rem 1.4rem; /* Increased padding */
+  border-radius: var(--radius);
+}
+
+.btn-primary:hover {
+  background: var(--gradient-1);
+  transform: translateY(-2px); /* Increased lift */
+}
+
+.btn-secondary {
+  background: var(--muted);
+  color: white;
+  padding: 0.85rem 1.4rem; /* Increased padding */
+  border-radius: var(--radius);
+}
+.btn-secondary:hover {
+  background: #475569;
+}
+.btn-info {
+  background: var(--gradient-2);
+  color: var(--text);
+  padding: 0.85rem 1.4rem; /* Increased padding */
+  border-radius: var(--radius);
+}
+
+.btn-link {
+  color: var(--primary);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* Increased gap */
+  margin-top: 15px; /* Increased margin */
+}
+
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-danger { color: var(--danger); }
+.text-info { color: var(--gradient-2); }
+
+/* Utility Classes */
+.mt-3 { margin-top: 1.5rem; /* Increased margin */ }
+.mt-4 { margin-top: 2.5rem; /* Increased margin */ }
+.btn-block { width: 100%; }
+
+
+/* ===========================================================
+   PORTAL LAYOUT (Sidebar & Main Content)
+   =========================================================== */
+.portal-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  margin-left: var(--sidebar-width);
+  transition: margin-left 0.3s;
+  padding-top: 70px; /* Increased space for fixed header */
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: var(--sidebar-width);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, width 0.3s;
+  z-index: 1000;
+}
+
+.sidebar-header {
+  padding: 1.75rem; /* Increased padding */
+  font-size: 1.6rem; /* Increased size */
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+  padding: 1.5rem 0; /* Increased padding */
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar-nav li a {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Increased gap */
+  padding: 1.1rem 1.75rem; /* Increased padding */
+  color: var(--text);
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-nav li a:hover,
+.sidebar-nav li a.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Teacher specific styling override (Primary color change) */
+.teacher-portal-body .sidebar-header {
+    color: var(--accent); /* Teacher theme uses accent color */
+}
+.teacher-portal-body .sidebar-nav li a:hover,
+.teacher-portal-body .sidebar-nav li a.active {
+    background-color: var(--accent); /* Teacher theme uses accent color */
+    color: white;
+}
+.teacher-portal-body .btn-primary {
+    background: var(--accent);
+}
+.teacher-portal-body .btn-primary:hover {
+    background: #059669; /* Darker shade of accent */
+}
+
+
+.sidebar-footer {
+  padding: 1.75rem; /* Increased padding */
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Increased gap */
+}
+
+.logout-link {
+  color: var(--danger);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dark-mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+/* ===========================================================
+   HEADER & MOBILE MENU
+   =========================================================== */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: 70px; /* Increased height */
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem; /* Increased padding */
+  z-index: 999;
+  transition: left 0.3s;
+}
+
+.main-header h2 {
+    font-size: 1.35rem; /* Increased size */
+    font-weight: 600;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Increased gap */
+}
+
+.profile-thumb {
+  width: 45px; /* Increased size */
+  height: 45px; /* Increased size */
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary); /* Increased border */
+}
+
+.teacher-portal-body .profile-thumb {
+    border: 3px solid var(--accent); /* Teacher theme uses accent color */
+}
+
+.menu-toggle {
+  display: none; /* Hidden on desktop */
+  cursor: pointer;
+  font-size: 1.7rem; /* Increased size */
+  color: var(--primary);
+}
+
+.teacher-portal-body .menu-toggle {
+    color: var(--accent); /* Teacher theme uses accent color */
+}
+
+
+/* ===========================================================
+   MAIN CONTENT GRIDS & CARDS
+   =========================================================== */
+.container {
+  max-width: 1500px; /* Increased max width */
+  margin: 0 auto;
+  padding: 3rem; /* Increased padding for spacious feel */
+  min-height: calc(100vh - 70px);
+  background: transparent;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Adjusted min-width */
+  gap: 2rem; /* Increased gap */
+  margin: 1.5rem 0; /* Increased margin */
+}
+
+.content-area {
+    margin: 1.5rem 0; /* Increased margin */
+}
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem; /* Increased margin */
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+.marks-detail-grid {
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); /* Adjusted min-width */
+}
+
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 2rem; /* Increased padding */
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-3px); /* Increased lift */
+  box-shadow: var(--shadow);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.95rem; /* Slightly increased size */
+  line-height: 1.6; /* Increased line height */
+}
+
+/* Profile Card Specifics */
+.profile-card .profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Increased gap */
+  margin-bottom: 2rem; /* Increased margin */
+  padding-bottom: 1.5rem; /* Increased padding */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+.profile-card .profile-header img {
+  width: 80px; /* Increased size */
+  height: 80px; /* Increased size */
+  border-radius: 50%;
+  border: 4px solid var(--primary); /* Increased border */
+}
+
+.teacher-portal-body .profile-card .profile-header img {
+    border: 4px solid var(--accent); /* Teacher theme uses accent color */
+}
+
+/* Chart Card Specifics */
+.chart-card {
+  grid-column: span 2; 
+  min-height: 350px; /* Increased minimum height */
+}
+.chart-wrapper {
+    max-width: 280px; /* Increased max width */
+    margin: 1.5rem auto; /* Increased margin */
+}
+
+/* Recent Grades Card */
+.recent-grades-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Increased gap */
+}
+.recent-grades-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0; /* Increased padding */
+  border-bottom: 1px dotted rgba(0, 0, 0, 0.1);
+  font-size: 1rem; /* Slightly increased size */
+}
+
+.grade-result {
+    font-weight: 700;
+    padding: 3px 10px; /* Increased padding */
+    border-radius: var(--radius);
+    min-width: 60px; /* Ensure grade column has min-width */
+    text-align: center;
+}
+.grade-high { 
+    background: var(--success);
+    color: white;
+}
+.grade-middle { /* NEW CLASS for scores 75-89 */
+    background: var(--primary);
+    color: white;
+}
+.grade-low { 
+    background: var(--warning);
+    color: var(--text);
+}
+
+/* Teacher Portal specific table styling */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+}
+.data-table th, .data-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+.data-table th {
+    background-color: var(--bg-start);
+    font-weight: 600;
+    color: var(--text);
+}
+.score-input {
+    width: 70px;
+    padding: 5px;
+    border: 1px solid var(--muted);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+/* Time Table Image Full Screen Fix */
+.time-table-wrapper {
+    padding: 0; /* Remove card padding for full-width image */
+    overflow: hidden;
+}
+
+.time-table-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 0;
+}
+
+
+/* Notice Board */
+.notice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.notice-item {
+    padding: 10px 15px;
+    border-radius: var(--radius);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+.notice-item p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+.notice-item i {
+    padding-top: 3px;
+    font-size: 1rem;
+}
+.notice-item.notice-danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    border-left: 4px solid var(--danger);
+}
+.notice-item.notice-warning {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+    border-left: 4px solid var(--warning);
+}
+.notice-item.notice-success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+/* Messaging Layout */
+.messaging-layout {
+    display: flex;
+    min-height: 700px; /* Increased height */
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.05); /* Added border for better separation */
+}
+.message-sidebar {
+    width: 320px; /* Increased width */
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 2rem 1.5rem; /* Increased padding */
+    background: var(--bg-start);
+}
+.message-window {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.message-body {
+    flex-grow: 1;
+    padding: 2rem; /* Increased padding */
+    overflow-y: auto;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 18px; /* Increased gap */
+}
+.message-input {
+    display: flex;
+    padding: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    background: var(--card-bg);
+}
+.message-input input {
+    flex-grow: 1;
+    padding: 12px 15px; /* Increased input padding */
+    border-radius: var(--radius);
+    border: 1px solid var(--muted);
+    margin-right: 10px;
+    background: var(--bg-start);
+}
+.message-input button {
+    padding: 10px 20px;
+    font-size: 1rem;
+}
+
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background-color: var(--card-bg);
+    margin: auto;
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: var(--shadow-lg);
+    animation: fadeIn 0.3s;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text);
+}
+.form-group input, .form-control, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--muted);
+    border-radius: var(--radius);
+    background: var(--bg-start);
+    transition: border-color 0.2s;
+    font-size: 1rem;
+}
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--muted);
+    border-radius: var(--radius);
+    background: var(--bg-start);
+    resize: vertical;
+    font-size: 1rem;
+}
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 2rem;
+}
+
+/* ===========================================================
+   RESPONSIVE DESIGN
+   =========================================================== */
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-var(--sidebar-width));
+    width: 250px; /* Adjusted smaller for mobile */
+  }
+  .sidebar.active {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .main-content {
+    margin-left: 0;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .main-header {
+    left: 0;
+    padding: 0 1rem;
+    height: 60px;
+  }
+  
+  .menu-toggle {
+    display: block;
+  }
+  
+  .container {
+    padding: 1.5rem;
+  }
+  
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .profile-card, .chart-card, .recent-grades-card, .attendance-card {
+    grid-column: span 1;
+  }
+  
+  .messaging-layout {
+      flex-direction: column;
+      min-height: 400px;
+  }
+  .message-sidebar {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+}
